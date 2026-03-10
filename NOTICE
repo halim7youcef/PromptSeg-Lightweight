@@ -1,0 +1,60 @@
+Prompt-Guided Image Segmentation (PSEG)
+Copyright 2026 halim-cv1
+
+=============================================================================
+THIRD-PARTY COMPONENTS AND ATTRIBUTIONS
+=============================================================================
+
+This project (PSEG) is original source code that integrates, at runtime,
+third-party models and a third-party dataset via their public APIs and
+download scripts. No model weights, dataset files, or dataset samples are
+included, stored, or distributed within this repository.
+
+-----------------------------------------------------------------------------
+1. DINOv2  —  facebook/dinov2-base
+   Copyright (c) Meta Platforms, Inc. and affiliates.
+   Licensed under the Apache License, Version 2.0.
+   Source:  https://github.com/facebookresearch/dinov2
+   Paper:   Oquab et al., "DINOv2: Learning Robust Visual Features without
+            Supervision", TMLR 2023.
+
+   This project calls the DINOv2 model via the HuggingFace Transformers
+   library (transformers.AutoModel). Weights are downloaded at runtime
+   from HuggingFace Hub and are NOT included in this repository.
+
+-----------------------------------------------------------------------------
+2. CLIP  —  openai/clip-vit-base-patch16
+   Copyright (c) 2021 OpenAI
+   Licensed under the MIT License.
+   Source:  https://github.com/openai/CLIP
+   Paper:   Radford et al., "Learning Transferable Visual Models From Natural
+            Language Supervision", ICML 2021.
+
+   This project calls CLIP via the HuggingFace Transformers library.
+   Weights are downloaded at runtime from HuggingFace Hub and are NOT
+   included in this repository.
+
+-----------------------------------------------------------------------------
+3. SAM (Segment Anything Model)  —  facebook/sam-vit-base
+   Copyright (c) Meta Platforms, Inc. and affiliates.
+   Licensed under the Apache License, Version 2.0.
+   Source:  https://github.com/facebookresearch/segment-anything
+   Paper:   Kirillov et al., "Segment Anything", ICCV 2023.
+
+   This project initialises its trainable mask decoder from SAM's public
+   checkpoint via the HuggingFace Transformers library. Weights are
+   downloaded at runtime and are NOT included in this repository.
+
+-----------------------------------------------------------------------------
+4. RefCOCO-m Dataset  —  moondream/refcoco-m
+   Original dataset: RefCOCO — University of North Carolina, 2016.
+   HuggingFace mirror: https://huggingface.co/datasets/moondream/refcoco-m
+   Paper:   Yu et al., "Modeling Context in Referring Expressions",
+            ECCV 2016.
+
+   The dataset is NOT included in this repository. The helper script
+   data/download_dataset.py downloads it at runtime using the HuggingFace
+   `datasets` library. Users are solely responsible for complying with
+   the dataset's original license and terms of use.
+
+=============================================================================

@@ -1,0 +1,58 @@
+# ─── Model Weights & Checkpoints ───────────────────────────────────────────────
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+checkpoints/
+weights/
+
+# ─── Dataset Files — NEVER commit raw datasets ─────────────────────────────────
+refcoco_segmentation_dataset/
+data/images/
+data/masks/
+data/crops/
+data/annotations/
+*.parquet
+*.arrow
+*.jsonl
+*.json.gz
+
+# ─── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ─── Virtual Environments ───────────────────────────────────────────────────────
+venv/
+env/
+.env
+.venv/
+
+# ─── Jupyter / IPython ──────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ─── IDE / OS ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Logs & Temp ────────────────────────────────────────────────────────────────
+*.log
+*.tmp
+*.cache
+wandb/
+runs/
+outputs/logs/
+
+# ─── HuggingFace cache (if accidentally created locally) ────────────────────────
+.cache/

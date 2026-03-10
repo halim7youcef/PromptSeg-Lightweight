@@ -1,0 +1,99 @@
+===== Dataset Benchmark =====
+Samples evaluated: 1656
+Mean IoU: 0.4166
+Median IoU: 0.3899
+IoU@0.5: 36.71%
+Mean Precision: 0.4603
+Mean Recall: 0.6622
+
+
+
+✅ Device : cuda
+   Visual : facebook/dinov2-base  (16×16 = 256 tokens, dim=768)
+   Text   : openai/clip-vit-base-patch16  (dim=512)
+   Decoder: SAM-init  dim=256  heads=8  depth=3
+✅ Dataset — train: 15,138  val: 1,656
+⬇  Loading DINOv2-base ...
+Loading widget...
+⬇  Loading CLIP text encoder ...
+Loading widget...
+CLIPModel LOAD REPORT from: openai/clip-vit-base-patch16
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+⬇  Loading SAM-base for decoder init ...
+Loading widget...
+   [warn] attn layer 0 cross_attn_token_to_image: The size of tensor a (768) must match the size of tensor b (384) at non-singleton dimension 0
+   [warn] attn layer 0 cross_attn_image_to_token: The size of tensor a (768) must match the size of tensor b (384) at non-singleton dimension 0
+   [warn] attn layer 1 cross_attn_token_to_image: The size of tensor a (768) must match the size of tensor b (384) at non-singleton dimension 0
+   [warn] attn layer 1 cross_attn_image_to_token: The size of tensor a (768) must match the size of tensor b (384) at non-singleton dimension 0
+   SAM transfer — attention blocks: 2  layer norms: 8  tokens: 2
+   Total SAM params transferred: 12
+✅ Model ready — trainable: 9,335,938 / 159,344,514
+✅ Optimizer — 473 steps/epoch  batch=32  epochs=20
+                                                                   
+Ep   1/20  train=0.9286  val=0.8479  iou=0.2928  iou@0.5=0.00%  lr=5.00e-05
+                                                                   
+Ep   2/20  train=0.8101  val=0.8074  iou=0.3144  iou@0.5=0.00%  lr=1.00e-04
+                                                                   
+Ep   3/20  train=0.7472  val=0.7741  iou=0.3442  iou@0.5=0.00%  lr=9.92e-05
+                                                                   
+Ep   4/20  train=0.6945  val=0.7388  iou=0.3573  iou@0.5=3.85%  lr=9.70e-05
+                                                                   
+Ep   5/20  train=0.6594  val=0.7225  iou=0.3650  iou@0.5=3.85%  lr=9.33e-05
+                                                                   
+Ep   6/20  train=0.6327  val=0.7233  iou=0.3888  iou@0.5=15.38%  lr=8.83e-05
+                                                                   
+Ep   7/20  train=0.6141  val=0.7019  iou=0.4063  iou@0.5=19.23%  lr=8.21e-05
+                                                                   
+Ep   8/20  train=0.5987  val=0.7113  iou=0.4028  iou@0.5=23.08%  lr=7.50e-05
+                                                                   
+Ep   9/20  train=0.5852  val=0.7639  iou=0.3874  iou@0.5=13.46%  lr=6.71e-05
+                                                                   
+Ep  10/20  train=0.5746  val=0.6981  iou=0.4128  iou@0.5=19.23%  lr=5.87e-05
+                                                                   
+Ep  11/20  train=0.5634  val=0.7213  iou=0.4002  iou@0.5=19.23%  lr=5.00e-05
+                                                                   
+Ep  12/20  train=0.5545  val=0.7069  iou=0.4000  iou@0.5=23.08%  lr=4.13e-05
+                                                                   
+Ep  13/20  train=0.5434  val=0.7041  iou=0.4167  iou@0.5=25.00%  lr=3.29e-05
+                                                                   
+Ep  14/20  train=0.5319  val=0.7624  iou=0.4044  iou@0.5=26.92%  lr=2.50e-05
+                                                                   
+Ep  15/20  train=0.5221  val=0.7874  iou=0.3981  iou@0.5=19.23%  lr=1.79e-05
+                                                                   
+Ep  16/20  train=0.5139  val=0.8030  iou=0.3985  iou@0.5=19.23%  lr=1.17e-05
+                                                                   
+Ep  17/20  train=0.5054  val=0.8471  iou=0.3937  iou@0.5=19.23%  lr=6.70e-06
+                                                                   
+Ep  18/20  train=0.5014  val=0.8379  iou=0.3953  iou@0.5=17.31%  lr=3.02e-06
+                                                                   
+Ep  19/20  train=0.4953  val=0.8607  iou=0.3942  iou@0.5=17.31%  lr=7.60e-07
+                                                                   
+Ep  20/20  train=0.4944  val=0.8595  iou=0.3936  iou@0.5=17.31%  lr=0.00e+00
+
+✅ Done — best val IoU: 0.4167
+
+
+
+
+📡 Loading moondream/refcoco-m — full dataset ...
+Loading widget...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading widget...
+Loading widget...
+Loading widget...
+/usr/local/lib/python3.12/dist-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+✅ Loaded 1190 image records
+Images: 100%|██████████| 1190/1190 [01:25<00:00, 13.86img/s]
+
+✅ Done!
+   Base instances  : 2,080
+   Augmented copies: 4,160
+   Total records   : 6,240
+   Total prompts   : 16,794
